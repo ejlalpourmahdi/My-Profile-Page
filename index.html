@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صفحه شخصی و معرفی من">
+  <title>صفحه شخصی من</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #080d12;
+      --surface: #101922;
+      --surface-light: #17232e;
+      --text: #edf4f5;
+      --muted: #91a2ae;
+      --green: #42d6a4;
+      --blue: #5da9ff;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', sans-serif;
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,13,18,.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      background:
+        radial-gradient(ellipse at 15% 35%, rgba(66,214,164,.12), transparent 40%),
+        radial-gradient(ellipse at 85% 70%, rgba(93,169,255,.09), transparent 35%);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--green);
+      background: rgba(66,214,164,.09);
+      border: 1px solid rgba(66,214,164,.2);
+      padding: 5px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 65px);
+      line-height: 1.5;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      padding: 11px 25px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: .25s;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #07140f;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* General sections */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 38px;
+    }
+
+    .section-heading small {
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      margin-top: 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* About */
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      color: var(--muted);
+    }
+
+    .about-card strong {
+      color: var(--text);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--green);
+    }
+
+    .skill-icon {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .skill-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Interests */
+
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .interest {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Contact */
+
+    .contact-card {
+      background: linear-gradient(120deg, #10271f, #112333);
+      border: 1px solid rgba(66,214,164,.18);
+      border-radius: 20px;
+      padding: 35px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-content {
+        min-height: 65px;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-links {
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-content">
+      <a href="#" class="logo">MY PROFILE.</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">درباره من</a></li>
+        <li><a href="#skills">مهارت‌ها</a></li>
+        <li><a href="#interests">علاقه‌مندی‌ها</a></li>
+        <li><a href="#contact">ارتباط</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">به صفحه شخصی من خوش آمدید</span>
+
+      <h1>
+        سلام، من <span>محمدمهدی</span> هستم.
+      </h1>
+
+      <p>
+        یک دانش‌آموز علاقه‌مند به دنیای فناوری،
+        برنامه‌نویسی و یادگیری مهارت‌های جدید.
+        اینجا می‌توانید بیشتر با من و علایقم آشنا شوید.
+      </p>
+
+      <div class="buttons">
+        <a href="#about" class="btn btn-primary">
+          بیشتر درباره من
+        </a>
+
+        <a href="#skills" class="btn btn-secondary">
+          مشاهده مهارت‌ها
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <small>INTRODUCTION</small>
+          <h2>درباره من</h2>
+          <p>کمی بیشتر با من آشنا شوید.</p>
+        </div>
+
+        <div class="about-card">
+          <strong>من چه کسی هستم؟</strong>
+          <p>
+            من به یادگیری، حل مسئله و کشف ایده‌های جدید علاقه دارم.
+            در مسیر یادگیری برنامه‌نویسی و فناوری هستم و تلاش می‌کنم
+            با ساخت پروژه‌های مختلف، دانش و تجربه خودم را افزایش دهم.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <small>WHAT I DO</small>
+          <h2>مهارت‌ها و توانایی‌ها</h2>
+          <p>زمینه‌هایی که به آن‌ها علاقه دارم و در حال یادگیری هستم.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon">⌨️</div>
+            <h3>برنامه‌نویسی Python</h3>
+            <p>
+              آشنایی با مفاهیم برنامه‌نویسی و ساخت پروژه‌های ساده.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>طراحی وب</h3>
+            <p>
+              علاقه‌مند به HTML، CSS و طراحی رابط کاربری.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">🔧</div>
+            <h3>Git و GitHub</h3>
+            <p>
+              یادگیری مدیریت نسخه و همکاری در پروژه‌های نرم‌افزاری.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="container">
+        <div class="section-heading">
+          <small>MY INTERESTS</small>
+          <h2>علاقه‌مندی‌های من</h2>
+        </div>
+
+        <div class="interests">
+          <span class="interest">💻 تکنولوژی</span>
+          <span class="interest">🎮 بازی‌های ویدیویی</span>
+          <span class="interest">🚀 برنامه‌نویسی</span>
+          <span class="interest">🧠 حل مسئله</span>
+          <span class="interest">🎨 طراحی دیجیتال</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <h2>در ارتباط باشیم!</h2>
+          <p>
+            برای ارتباط با من می‌توانید از لینک‌های زیر استفاده کنید.
+          </p>
+
+          <div class="buttons" style="justify-content:center">
+            <a href="https://github.com/ejlalpourmahdi"
+               class="btn btn-primary">
+              GitHub
+            </a>
+
+            <a href="mailto:ejlalpourmahdiofficial@gmail.com"
+               class="btn btn-secondary">
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 تمام حقوق محفوظ است.
+      ساخته‌شده با علاقه ❤️
+    </div>
+  </footer>
+
+</body>
+</html>
